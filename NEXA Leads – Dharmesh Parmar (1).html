@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEXA Leads – Dharmesh Parmar</title>
+<meta name="claude:search" content="A mobile-friendly NEXA car sales CRM for a single salesperson. Add and track leads with Hot, Warm, Cold and Booked status, browse an on-road price list with CSV upload, and share WhatsApp greetings and price quotations. Black NEXA-style theme, compact tabbed layout with fuel type, Manual/AGS gearbox, dealer-slip style quotations, Excel and CSV price upload, follow-up reminders and a profile photo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NEXA Leads">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#0b0b0d;--card:#17171b;--tx:#f4f4f6;--mu:#9a9aa6;--p:#1b6dff;--p2:#00b8ff;--bd:#2a2a31;--hot:#ff3b5c;--warm:#ff9f1a;--cold:#1da1f2;--book:#12b76a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark}
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 'Poppins',system-ui,sans-serif}
+#app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(120deg,#000,#0d2247);border-bottom:2px solid var(--p);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;border-radius:0 0 20px 20px}
+header b{font-size:16px}header small{opacity:.85;display:block;font-size:11px}
+header button{background:#ffffff33;color:#fff;border:0;border-radius:10px;padding:6px 10px;font:inherit;font-size:12px}
+main{flex:1;padding:12px 12px 84px}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;background:var(--card);display:flex;border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));border-radius:18px 18px 0 0;box-shadow:0 -4px 18px #6c3df422}
+nav button{flex:1;background:none;border:0;color:var(--mu);font:500 10px 'Poppins',sans-serif;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:20px}nav button.on{color:var(--p);font-weight:700}nav button.on span{transform:scale(1.15)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.st{border-radius:12px;color:#fff;text-align:center;padding:8px 2px;font-size:11px}.st b{display:block;font-size:20px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px;padding-bottom:2px}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:4px 12px;font:500 12px 'Poppins';white-space:nowrap}.chip.on{background:var(--p);color:#fff;border-color:var(--p)}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:14px 'Poppins',sans-serif;margin-bottom:8px}
+label{font-size:11px;color:var(--mu);font-weight:500}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.btn{border:0;border-radius:11px;padding:10px 14px;font:600 13px 'Poppins';color:#fff;background:linear-gradient(120deg,var(--p),var(--p2))}
+.btn.g{background:#25d366}.btn.s{padding:6px 10px;font-size:12px}.btn.o{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}.btn.r{background:var(--hot)}
+.btn.w{width:100%}
+.tag{font-size:10px;color:#fff;padding:2px 8px;border-radius:10px;font-weight:600}
+.Hot{background:var(--hot)}.Warm{background:var(--warm)}.Cold{background:var(--cold)}.Booked{background:var(--book)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.mu{color:var(--mu);font-size:12px}.acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+h3{margin:0 0 8px;font-size:15px}
+.login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 0,#10316e,#000 70%);color:#fff;text-align:center;padding:20px}
+.login .av{width:86px;height:86px;border-radius:50%;background:#fff;color:var(--p);font:700 34px 'Poppins';display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px #0004}
+.login .btn{background:#fff;color:var(--p);font-size:15px;padding:13px 26px}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:6px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{color:var(--mu);font-weight:600}
+.bd .l{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--bd)}.bd .t{font-weight:700;color:var(--p);font-size:16px;border:0}
+.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.modal>div{background:var(--card);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.pv{background:var(--bg);border-radius:10px;padding:10px;font-size:13px;white-space:pre-wrap;margin-bottom:10px}
+.av2{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--p);font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-right:10px;flex:none;border:2px solid #fff5}.av{overflow:hidden}.av img,.av2 img{width:100%;height:100%;object-fit:cover}.empty{text-align:center;color:var(--mu);padding:24px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const NAMES=['New Baleno','Old Baleno','Fronx','Jimny','Invicto','XL6','Grand Vitara','e-Vitara'];
+const V={'New Baleno':[['Sigma',670,'Petrol'],['Delta',750,'Petrol'],['Delta',840,'CNG'],['Zeta',840,'Petrol'],['Zeta',930,'CNG'],['Alpha',920,'Petrol']],'Old Baleno':[['Sigma',650,'Petrol'],['Delta',730,'Petrol'],['Delta',820,'CNG'],['Zeta',820,'Petrol'],['Alpha',900,'Petrol']],'Fronx':[['Sigma',750,'Petrol'],['Delta',840,'Petrol'],['Delta',930,'CNG'],['Delta+',880,'Petrol'],['Zeta',970,'Petrol'],['Alpha',1100,'Petrol']],'Jimny':[['Zeta',1270,'Petrol'],['Alpha',1400,'Petrol']],'Invicto':[['Zeta+ 7S',2550,'Hybrid'],['Alpha+ 7S',2900,'Hybrid']],'XL6':[['Zeta',1190,'Petrol'],['Zeta',1280,'CNG'],['Alpha',1300,'Petrol'],['Alpha+',1430,'Petrol']],'Grand Vitara':[['Sigma',1140,'Petrol'],['Delta',1280,'Petrol'],['Delta',1370,'CNG'],['Zeta',1450,'Petrol'],['Zeta',1540,'CNG'],['Alpha',1650,'Petrol'],['Zeta+',1900,'Hybrid'],['Alpha+',2050,'Hybrid']],'e-Vitara':[['Delta',1750,'Electric'],['Zeta',2000,'Electric'],['Alpha',2250,'Electric']]};
+function mk(m,v,c,ex,f,t,o,bx){const k=o?ex/bx:1,tcs=ex>1000000?Math.round(ex*.01):0,ins=o?Math.round(o.ins*k):Math.round(ex*.032),rto=o?Math.round(o.rto*k):Math.round(ex*.06),ft=800,np=500,hpa=1500,mga=30000;return{Model:m,Fuel:f,Trans:t,Variant:v,Color:c,Ex:ex,TCS:tcs,Ins:ins,RTO:rto,FT:ft,NP:np,HPA:hpa,MGA:mga,Cons:o?o.cons:0,OnRoad:ex+tcs+ins+rto+ft+np+hpa+mga}}
+function defaults(){const r=[];NAMES.forEach(m=>V[m].forEach(([v,l,f])=>{const o=REAL[m+'|'+v+'|'+f],ex=o?o.ex:l*1000,t0=(m==='Invicto'||m==='e-Vitara')?'AT':'Manual';[['Monotone',0],['Dualtone',16000]].forEach(([c,d])=>r.push(mk(m,v,c,ex+d,f,t0,o,ex)));if(f==='Petrol'&&(AGSM[m]||[]).includes(v)){const at=['Jimny','XL6','Grand Vitara'].includes(m),p=at?100000:55000;[['Monotone',0],['Dualtone',16000]].forEach(([c,d])=>r.push(mk(m,v,c,ex+p+d,f,at?'AT':'AGS')))}}));return r}
+const REAL={'New Baleno|Delta|CNG':{ex:792400,ins:37988,rto:46792,cons:20000},'New Baleno|Zeta|CNG':{ex:892400,ins:40975,rto:52876,cons:25000},'Grand Vitara|Delta|CNG':{ex:1304700,ins:46460,rto:62416,cons:30000},'Grand Vitara|Zeta|CNG':{ex:1465000,ins:50072,rto:69286,cons:25000}};
+const AGSM={'New Baleno':['Delta','Zeta','Alpha'],'Old Baleno':['Delta','Zeta'],'Fronx':['Delta','Delta+','Zeta'],'Jimny':['Zeta','Alpha'],'XL6':['Zeta','Alpha','Alpha+'],'Grand Vitara':['Delta','Zeta','Alpha']};
+const ST=['Hot','Warm','Cold','Booked'],COL={Hot:'#ff3b5c',Warm:'#ff9f1a',Cold:'#1da1f2',Booked:'#12b76a'};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let S={user:ls.get('nx_user',false),tab:'leads',filter:'All',leads:ls.get('nx_leads',[]),prices:ls.get('nx_prices3',null)||defaults(),pm:'New Baleno',pf:'',pt:'',pv:'',pc:'Monotone',edit:null,wa:null,q:'',photo:ls.get('nx_photo','')};
+const save=()=>{ls.set('nx_leads',S.leads);ls.set('nx_prices3',S.prices)};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const models=()=>[...new Set(S.prices.map(p=>p.Model))];
+const dueN=()=>S.leads.filter(l=>l.date&&l.date<=today()&&l.status!=='Booked').length;
+const dueBanner=()=>{const n=dueN();return n?`<div class="card" id="dueb" style="border-color:var(--hot);cursor:pointer">🔔 <b>${n}</b> follow-up${n>1?'s':''} due today / overdue – tap to view</div>`:''};
+const calLink=l=>{const d=l.date.replace(/-/g,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('NEXA Follow-up: '+l.name)+'&details='+encodeURIComponent([l.model,l.variant,l.fuel,l.trans].filter(Boolean).join(' ')+' | '+l.mobile+(l.notes?' | '+l.notes:''))+'&dates='+d+'T100000/'+d+'T103000'};
+function notifyDue(){try{const n=dueN();if(n&&window.Notification&&Notification.permission==='granted'&&!window._nt){window._nt=1;new Notification('NEXA follow-ups',{body:n+' follow-up(s) due today / overdue'})}}catch(e){}}
+const fuels=m=>[...new Set(S.prices.filter(p=>p.Model===m).map(p=>p.Fuel||'Petrol'))];
+const variants=(m,f)=>[...new Set(S.prices.filter(p=>p.Model===m&&(!f||(p.Fuel||'Petrol')===f)).map(p=>p.Variant))];
+const transOf=(m,f,v)=>[...new Set(S.prices.filter(p=>p.Model===m&&(p.Fuel||'Petrol')===f&&p.Variant===v).map(p=>p.Trans||'Manual'))];
+const getRow=(m,f,v,c,t)=>{const a=S.prices.filter(p=>p.Model===m&&p.Variant===v),b=a.filter(p=>(p.Fuel||'Petrol')===(f||'Petrol')),d=b.length?b:a,e=d.filter(p=>(p.Trans||'Manual')===(t||'Manual')),g=e.length?e:d;return g.find(p=>p.Color===c)||g[0]};
+function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);background:#1d1b3a;color:#fff;padding:8px 16px;border-radius:20px;z-index:99;font-size:13px';document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+
+function setPhoto(f){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);S.photo=c.toDataURL('image/jpeg',.8);ls.set('nx_photo',S.photo);toast('Photo set ✅');render()};im.src=r.result};r.readAsDataURL(f)}
+function quote(l,c){const r=getRow(l.model,l.fuel||'Petrol',l.variant,c);if(!r)return null;const L=['*NEXA Quotation* 🚗','Dear '+l.name+',','Thank you for your interest. Here is your quotation:','','*'+r.Model+' '+r.Variant+(r.Fuel?' ('+r.Fuel+')':'')+'* – '+c,'','Ex-Showroom: '+inr(r.Ex)];if(r.TCS>0)L.push('TCS: '+inr(r.TCS));L.push('Insurance: '+inr(r.Ins),'RTO: '+inr(r.RTO),'MGA: '+inr(r.MGA),'*On-Road Price: '+inr(r.OnRoad)+'*');if(r.Cons>0)L.push('Consumer Offer: -'+inr(r.Cons),'*Net Payable: '+inr(r.OnRoad-r.Cons)+'*');L.push('','Prices are subject to change. Visit the NEXA showroom for a test drive.','– Dharmesh Parmar, NEXA');return L.join('\n')}
+const TPL={
+ Welcome:l=>`Hello ${l.name}, welcome to NEXA! 🙏\nThank you for your interest in the ${l.model} ${l.variant}. I’m Dharmesh Parmar, your NEXA sales consultant. Please let me know a convenient time to assist you at our showroom.`,
+ 'Test Drive':l=>`Hello ${l.name}, greetings from NEXA! 🚗\nWe’d love to invite you for a test drive of the ${l.model} ${l.variant}. Please share your preferred date and time, and we’ll have the car ready at the showroom. – Dharmesh Parmar, NEXA`,
+ 'Follow-up':l=>`Hello ${l.name}, this is Dharmesh Parmar from NEXA. 😊\nJust following up regarding your interest in the ${l.model} ${l.variant}. Please feel free to visit the showroom or reply here for any help.`,
+ 'Thank You':l=>`Dear ${l.name}, thank you for visiting NEXA! 🙏\nIt was a pleasure assisting you with the ${l.model} ${l.variant}. We look forward to welcoming you again. – Dharmesh Parmar`
+};
+function waLink(l,msg){let n=String(l.mobile).replace(/\D/g,'');if(n.length===10)n='91'+n;return 'https://wa.me/'+n+'?text='+encodeURIComponent(msg)}
+
+function render(){
+ const A=$('#app');
+ if(!S.user){A.innerHTML=`<div class="login"><div class='av'>${S.photo?`<img src='${S.photo}'>`:'DP'}</div><div><h1 style="margin:0;font-size:24px">NEXA Sales Hub</h1><div style="opacity:.9">Lead &amp; Price List Manager</div></div><button class="btn" id="ql">⚡ Quick Login · Dharmesh Parmar</button><small style="opacity:.8">Single-user access</small></div>`;
+  $('#ql').onclick=()=>{S.user=true;ls.set('nx_user',true);render()};return}
+ const tabs=[['leads','📊','Leads'],['add','➕','Add Lead'],['price','💰','Prices'],['fu','🔔','Follow-ups']];
+ A.innerHTML=`<header><div style='display:flex;align-items:center'><div class='av2' id='av'>${S.photo?`<img src='${S.photo}'>`:'DP'}</div><div><b>NEXA · Dharmesh Parmar</b><small>Sales Consultant · tap photo to change</small></div></div><button id='lo'>Logout</button><input type='file' id='pf' accept='image/*' hidden></header><main id="m"></main><nav>${tabs.map(t=>`<button data-t="${t[0]}" class="${S.tab===t[0]?'on':''}"><span>${t[1]}</span>${t[2]}${t[0]==='fu'&&dueN()?` <b style="background:var(--hot);color:#fff;border-radius:9px;padding:0 6px;font-size:10px">${dueN()}</b>`:''}</button>`).join('')}</nav><div id="mod"></div>`;
+ $('#lo').onclick=()=>{S.user=false;ls.set('nx_user',false);render()};$('#av').onclick=()=>$('#pf').click();$('#pf').onchange=e=>setPhoto(e.target.files[0]);
+ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;if(S.tab!=='add')S.edit=null;render()});
+ ({leads:vLeads,add:vAdd,price:vPrice,fu:vFu})[S.tab]();
+ if(S.wa)vWa();
+}
+
+function leadCard(l){return `<div class="card"><div class="top"><b>${esc(l.name)}</b><span class="tag ${l.status}">${l.status}</span></div><div class="mu">${esc(l.model)} · ${esc(l.variant)}${l.fuel?' · '+esc(l.fuel):''}${l.trans?' · '+esc(l.trans):''}</div><div class="mu">📞 ${esc(l.mobile)}${l.date?' · 📅 '+l.date:''}</div>${l.notes?`<div class="mu" style="margin-top:4px">📝 ${esc(l.notes)}</div>`:''}<div class="acts"><button class="btn g s" data-wa="${l.id}">💬 WhatsApp</button><a class="btn o s" href="tel:${esc(l.mobile)}" style="text-decoration:none">📞 Call</a><button class="btn o s" data-ed="${l.id}">✏️ Edit</button>${l.date?`<a class="btn o s" href="${calLink(l)}" target="_blank" rel="noopener" style="text-decoration:none">🔔 Remind</a>`:''}<button class="btn r s" data-del="${l.id}">🗑</button></div></div>`}
+function bindLeads(){const bb=$('#dueb');if(bb)bb.onclick=()=>{S.tab='fu';render()};const nb=$('#nb');if(nb)nb.onclick=()=>{try{Notification.requestPermission().then(p=>toast(p==='granted'?'Alerts enabled ✅':'Blocked – use 🔔 Remind (Calendar)'))}catch(x){toast('Not supported here – use 🔔 Remind (Calendar)')}};
+ document.querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>{S.wa={id:b.dataset.wa,t:'Welcome'};render()});
+ document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{S.edit=b.dataset.ed;S.tab='add';render()});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.c){S.leads=S.leads.filter(x=>x.id!==b.dataset.del);save();render()}else{b.dataset.c=1;b.textContent='Sure?';setTimeout(()=>{b.dataset.c='';b.textContent='🗑'},2500)}});
+}
+function vLeads(){
+ const c=s=>S.leads.filter(l=>l.status===s).length;
+ let list=S.leads.filter(l=>(S.filter==='All'||l.status===S.filter)&&(!S.q||(l.name+l.mobile+l.model).toLowerCase().includes(S.q.toLowerCase())));
+ list.sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:1);
+ $('#m').innerHTML=`${dueBanner()}<div class="stats">${ST.map(s=>`<div class="st" style="background:${COL[s]}"><b>${c(s)}</b>${s}</div>`).join('')}</div><input id="q" placeholder="🔍 Search name, mobile, model" value="${esc(S.q)}"><div class="chips">${['All',...ST].map(f=>`<button class="chip ${S.filter===f?'on':''}" data-f="${f}">${f}</button>`).join('')}</div><div id="ll">${list.map(leadCard).join('')||'<div class="empty">No leads yet. Tap “Add Lead” to begin.</div>'}</div>`;
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.filter=b.dataset.f;render()});
+ $('#q').oninput=e=>{S.q=e.target.value;const p=e.target.selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(p,p)};
+ bindLeads();
+}
+function vAdd(){
+ const e={...(S.leads.find(l=>l.id===S.edit)||{})};
+ const ms=models(),m=e.model||ms[0];
+ $('#m').innerHTML=`<div class="card"><h3>${e.id?'✏️ Edit Lead':'➕ New Lead'}</h3>
+ <label>Customer Name</label><input id="n" value="${esc(e.name)}" placeholder="e.g. Rajesh Patel">
+ <label>Mobile Number</label><input id="mo" type="tel" inputmode="numeric" value="${esc(e.mobile)}" placeholder="10-digit mobile">
+ <div class="row"><div><label>NEXA Model</label><select id="md">${ms.map(x=>`<option ${x===m?'selected':''}>${esc(x)}</option>`).join('')}</select></div><div><label>Fuel</label><select id="fu"></select></div></div><div class="row"><div><label>Variant</label><select id="vr"></select></div><div><label>Gearbox</label><select id="tr"></select></div></div>
+ <div class="row"><div><label>Status</label><select id="stt">${ST.map(s=>`<option ${s===(e.status||'Warm')?'selected':''}>${s}</option>`).join('')}</select></div><div><label>Follow-up Date</label><input id="dt" type="date" value="${e.date||''}"></div></div>
+ <label>Notes</label><textarea id="nt" rows="2" placeholder="Budget, exchange, colour preference…">${esc(e.notes)}</textarea>
+ <button class="btn w" id="sv">${e.id?'Update Lead':'Save Lead'}</button></div>`;
+ const ff=()=>{$('#fu').innerHTML=fuels($('#md').value).map(v=>`<option ${v===e.fuel?'selected':''}>${esc(v)}</option>`).join('');fv()};const ft=()=>{$('#tr').innerHTML=transOf($('#md').value,$('#fu').value,$('#vr').value).map(v=>`<option ${v===e.trans?'selected':''}>${esc(v)}</option>`).join('')};const fv=()=>{$('#vr').innerHTML=variants($('#md').value,$('#fu').value).map(v=>`<option ${v===e.variant?'selected':''}>${esc(v)}</option>`).join('')};
+ const fa=()=>{ff();ft()},fb=()=>{fv();ft()};fa();$('#md').onchange=()=>{e.variant=null;e.fuel=null;e.trans=null;fa()};$('#fu').onchange=()=>{e.variant=null;e.trans=null;fb()};$('#vr').onchange=()=>{e.trans=null;ft()};
+ $('#sv').onclick=()=>{
+  const name=$('#n').value.trim(),mobile=$('#mo').value.trim();
+  if(!name||mobile.replace(/\D/g,'').length<10)return toast('Enter name & valid mobile');
+  const l={id:e.id||String(Date.now()),name,mobile,model:$('#md').value,fuel:$('#fu').value,variant:$('#vr').value,trans:$('#tr').value,status:$('#stt').value,date:$('#dt').value,notes:$('#nt').value.trim()};
+  S.leads=e.id?S.leads.map(x=>x.id===e.id?l:x):[l,...S.leads];save();S.edit=null;S.tab='leads';toast('Lead saved ✅');render()};
+}
+function vPrice(){
+ const ms=models();if(!ms.includes(S.pm))S.pm=ms[0];
+ const fs=fuels(S.pm);if(!fs.includes(S.pf))S.pf=fs[0];
+ const vs=variants(S.pm,S.pf);if(!vs.includes(S.pv))S.pv=vs[0];
+ const rows=S.prices.filter(p=>p.Model===S.pm);
+ const sel=getRow(S.pm,S.pf,S.pv,S.pc);
+ const op=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
+ const FI={Petrol:'⛽',CNG:'🟢',Hybrid:'🔋',Electric:'⚡'};
+ $('#m').innerHTML=`<div class='chips'>${ms.map(x=>`<button class='chip ${x===S.pm?'on':''}' data-m='${esc(x)}'>${esc(x)}</button>`).join('')}</div>
+ <div class='card'><div class='row'><select id='pfs'>${op(fs,S.pf)}</select><select id='pvs'>${op(vs,S.pv)}</select><select id='pcs'>${op(['Monotone','Dualtone'],S.pc)}</select></div>
+ ${sel?`<div class='bd'><div class='l'><span>Ex-Showroom</span><b>${inr(sel.Ex)}</b></div>${sel.TCS>0?`<div class='l'><span>TCS</span><b>${inr(sel.TCS)}</b></div>`:''}<div class='l'><span>Insurance</span><b>${inr(sel.Ins)}</b></div><div class='l'><span>RTO</span><b>${inr(sel.RTO)}</b></div><div class='l'><span>MGA</span><b>${inr(sel.MGA)}</b></div><div class='l t'><span>On-Road Total</span><span>${inr(sel.OnRoad)}</span></div>${sel.Cons>0?`<div class='l'><span>🎁 Consumer Offer</span><b>-${inr(sel.Cons)}</b></div><div class='l t'><span>Net Payable</span><span>${inr(sel.OnRoad-sel.Cons)}</span></div>`:''}</div><label style='display:block;margin-top:8px'>🎁 Consumer Offer (₹) for this variant</label><input id='cn' type='number' inputmode='numeric' value='${sel.Cons||''}' placeholder='0'>`:''}
+ <div class='mu'>💡 To send a quotation: Leads → 💬 WhatsApp → Quotation.</div></div>
+ <div class='card sc'><table><tr><th>Variant</th><th>Fuel</th><th>Color</th><th>Ex-Sh.</th><th>On-Road</th></tr>${rows.map(p=>`<tr><td>${esc(p.Variant)}</td><td>${FI[p.Fuel]||''} ${esc(p.Fuel||'Petrol')}</td><td>${p.Color==='Dualtone'?'Dual':'Mono'}</td><td>${inr(p.Ex)}</td><td><b>${inr(p.OnRoad)}</b></td></tr>`).join('')}</table></div>
+ <div class='card'><h3>📤 CSV Price List</h3><div class='mu' style='margin-bottom:8px'>Columns: Model, Fuel, Variant, Color, ExShowroom, TCS, Insurance, RTO, MGA, Consumer, OnRoad (Consumer and OnRoad optional). Keep TCS 0 where not applicable.</div><input type='file' id='f' accept='.csv,text/csv'><div class='acts'><button class='btn s' id='dl'>⬇ Sample CSV</button><button class='btn o s' id='rs'>↺ Reset</button></div></div>`;
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.pm=b.dataset.m;S.pf='';S.pv='';render()});
+ $('#pfs').onchange=e=>{S.pf=e.target.value;S.pv='';render()};$('#pvs').onchange=e=>{S.pv=e.target.value;render()};$('#pcs').onchange=e=>{S.pc=e.target.value;render()};
+ if($('#cn'))$('#cn').onchange=e=>{const v=Number(e.target.value)||0;S.prices.forEach(p=>{if(p.Model===sel.Model&&(p.Fuel||'Petrol')===(sel.Fuel||'Petrol')&&p.Variant===sel.Variant)p.Cons=v});save();toast('Consumer offer saved ✅');render()};
+ $('#f').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const n=parseCSV(r.result);if(n.length){S.prices=n;save();S.pv='';S.pf='';toast(n.length+' rows loaded ✅')}else toast('Could not read CSV');render()};r.readAsText(f)};
+ $('#rs').onclick=()=>{S.prices=defaults();save();S.pv='';S.pf='';toast('Defaults restored');render()};
+ $('#dl').onclick=()=>{const h='Model,Fuel,Variant,Color,ExShowroom,TCS,Insurance,RTO,MGA,Consumer,OnRoad\n'+defaults().map(p=>[p.Model,p.Fuel,p.Variant,p.Color,p.Ex,p.TCS,p.Ins,p.RTO,p.MGA,p.Cons,p.OnRoad].join(',')).join('\n');const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(h);a.download='nexa-price-list.csv';a.click()};
+}
+function vPriceOld(){
+ const ms=models();if(!ms.includes(S.pm))S.pm=ms[0];
+ const vs=variants(S.pm);if(!vs.includes(S.pv))S.pv=vs[0];
+ const rows=S.prices.filter(p=>p.Model===S.pm);
+ const sel=S.prices.find(p=>p.Model===S.pm&&p.Variant===S.pv&&p.Color===S.pc)||S.prices.find(p=>p.Model===S.pm&&p.Variant===S.pv);
+ $('#m').innerHTML=`<div class="chips">${ms.map(x=>`<button class="chip ${x===S.pm?'on':''}" data-m="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+ <div class="card"><div class="row"><select id="pvs">${vs.map(v=>`<option ${v===S.pv?'selected':''}>${esc(v)}</option>`).join('')}</select><select id="pcs">${['Monotone','Dualtone'].map(c=>`<option ${c===S.pc?'selected':''}>${c}</option>`).join('')}</select></div>
+ ${sel?`<div class="bd"><div class="l"><span>Ex-Showroom</span><b>${inr(sel.Ex)}</b></div><div class="l"><span>TCS</span><b>${inr(sel.TCS)}</b></div><div class="l"><span>Insurance</span><b>${inr(sel.Ins)}</b></div><div class="l"><span>RTO</span><b>${inr(sel.RTO)}</b></div><div class="l"><span>MGA</span><b>${inr(sel.MGA)}</b></div><div class="l t"><span>On-Road Total</span><span>${inr(sel.OnRoad)}</span></div></div>`:''}
+ <div class="mu" style="margin-top:6px">🔒 For your reference only – never sent on WhatsApp.</div></div>
+ <div class="card sc"><table><tr><th>Variant</th><th>Color</th><th>Ex-Sh.</th><th>On-Road</th></tr>${rows.map(p=>`<tr><td>${esc(p.Variant)}</td><td>${p.Color==='Dualtone'?'Dual':'Mono'}</td><td>${inr(p.Ex)}</td><td><b>${inr(p.OnRoad)}</b></td></tr>`).join('')}</table></div>
+ <div class="card"><h3>📤 CSV Price List</h3><div class="mu" style="margin-bottom:8px">Columns: Model, Variant, Color, ExShowroom, TCS, Insurance, RTO, MGA, OnRoad (OnRoad optional).</div><input type="file" id="f" accept=".csv,text/csv"><div class="acts"><button class="btn s" id="dl">⬇ Sample CSV</button><button class="btn o s" id="rs">↺ Reset</button></div></div>`;
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.pm=b.dataset.m;S.pv='';render()});
+ $('#pvs').onchange=e=>{S.pv=e.target.value;render()};$('#pcs').onchange=e=>{S.pc=e.target.value;render()};
+ $('#f').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const n=parseCSV(r.result);if(n.length){S.prices=n;save();S.pv='';toast(n.length+' rows loaded ✅')}else toast('Could not read CSV');render()};r.readAsText(f)};
+ $('#rs').onclick=()=>{S.prices=defaults();save();S.pv='';toast('Defaults restored');render()};
+ $('#dl').onclick=()=>{const h='Model,Variant,Color,ExShowroom,TCS,Insurance,RTO,MGA,OnRoad\n'+defaults().map(p=>[p.Model,p.Variant,p.Color,p.Ex,p.TCS,p.Ins,p.RTO,p.MGA,p.OnRoad].join(',')).join('\n');const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(h);a.download='nexa-price-list.csv';a.click()};
+}
+function parseCSV(t){
+ const L=t.replace(/\r/g,'').split('\n').filter(x=>x.trim());if(L.length<2)return[];
+ const sp=l=>{const o=[];let c='',q=false;for(const ch of l){if(ch=='"')q=!q;else if(ch==','&&!q){o.push(c);c=''}else c+=ch}o.push(c);return o.map(x=>x.trim())};
+ const h=sp(L[0]).map(x=>x.toLowerCase().replace(/[^a-z]/g,''));
+ const g=(r,...k)=>{for(const x of k){const i=h.indexOf(x);if(i>=0)return r[i]}return ''};
+ const num=v=>Number(String(v).replace(/[^\d.]/g,''))||0;
+ return L.slice(1).map(l=>{const r=sp(l);const ex=num(g(r,'exshowroom','exshowroomprice','ex'));if(!g(r,'model','carname','car')||!ex)return null;
+  const tcs=num(g(r,'tcs')),ins=num(g(r,'insurance','ins')),rto=num(g(r,'rto')),mga=num(g(r,'mga','acc','accessories')),ft=num(g(r,'ft','fastag')),np=num(g(r,'np','numberplate')),hpa=num(g(r,'hpa'));
+  const on=num(g(r,'total','onroad','onroadtotal','onroadprice'))||ex+tcs+ins+rto+ft+np+hpa+mga;
+  return{Model:g(r,'model','carname','car'),Fuel:g(r,'fuel','fueltype')||'Petrol',Trans:/ags/i.test(g(r,'transmission','trans','gearbox'))?'AGS':/auto|^at$/i.test(g(r,'transmission','trans','gearbox'))?'AT':'Manual',FT:ft,NP:np,HPA:hpa,Cons:num(g(r,'consumer','consumeroffer')),Variant:g(r,'variant'),Color:/dual/i.test(g(r,'color','colortype'))?'Dualtone':'Monotone',Ex:ex,TCS:tcs,Ins:ins,RTO:rto,MGA:mga,OnRoad:on}}).filter(Boolean);
+}
+function vFu(){
+ const t=today(),w=S.leads.filter(l=>l.date&&l.status!=='Booked');
+ const g=[['🔴 Overdue',w.filter(l=>l.date<t)],['🟢 Today',w.filter(l=>l.date===t)],['🔵 Upcoming',w.filter(l=>l.date>t)]];
+ $('#m').innerHTML=`<div class="card"><button class="btn w" id="nb">🔔 Enable alerts on this device</button><div class="mu" style="margin-top:6px">Alerts appear when the app is open. For phone alerts even when the app is closed, tap 🔔 Remind on a lead (adds it to Google Calendar).</div></div>`+g.map(([h,a])=>`<h3>${h} (${a.length})</h3>${a.sort((x,y)=>x.date<y.date?-1:1).map(leadCard).join('')||'<div class="mu" style="margin-bottom:10px">Nothing here.</div>'}`).join('');
+ bindLeads();
+}
+function vWa(){
+ const l0=S.leads.find(x=>x.id===S.wa.id);if(!l0){S.wa=null;return}
+ const l={...l0,variant:l0.variant+(l0.fuel?' ('+l0.fuel+')':'')};
+ const q=S.wa.t==='Quotation',c=S.wa.c||'Monotone';
+ const msg=q?(quote(l0,c)||'Price not found for this variant in the price list.'):TPL[S.wa.t](l);
+ const close=()=>{S.wa=null;$('#mod').innerHTML=''};
+ $('#mod').innerHTML=`<div class='modal' id='bg'><div><h3>💬 WhatsApp · ${esc(l.name)}</h3><div class='chips'>${[...Object.keys(TPL),'Quotation'].map(k=>`<button class='chip ${k===S.wa.t?'on':''}' data-tp='${k}'>${k==='Quotation'?'💰 ':''}${k}</button>`).join('')}</div>${q?`<div class='chips'>${['Monotone','Dualtone'].map(k=>`<button class='chip ${k===c?'on':''}' data-c='${k}'>${k}</button>`).join('')}</div>`:''}<div class='pv'>${esc(msg)}</div><div class='mu' style='margin-bottom:8px'>${q?'This quotation includes prices.':'No prices or quotes are included in this message.'}</div><div class='row'><button class='btn o' id='cx'>Cancel</button><a class='btn g' id='go' href='${waLink(l0,msg)}' target='_blank' rel='noopener' style='text-align:center;text-decoration:none'>Send ➤</a></div></div></div>`;
+ document.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{S.wa.t=b.dataset.tp;vWa()});
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.wa.c=b.dataset.c;vWa()});
+ $('#cx').onclick=close;$('#bg').onclick=e=>{if(e.target.id==='bg')close()};$('#go').onclick=()=>setTimeout(close,300);
+}
+function vWaOld(){
+ const l=S.leads.find(x=>x.id===S.wa.id);if(!l){S.wa=null;return}
+ const msg=TPL[S.wa.t](l);
+ $('#mod').innerHTML=`<div class="modal" id="bg"><div><h3>💬 WhatsApp · ${esc(l.name)}</h3><div class="chips">${Object.keys(TPL).map(k=>`<button class="chip ${k===S.wa.t?'on':''}" data-tp="${k}">${k}</button>`).join('')}</div><div class="pv">${esc(msg)}</div><div class="mu" style="margin-bottom:8px">No prices or quotes are included in these messages.</div><div class="row"><button class="btn o" id="cx">Cancel</button><a class="btn g" id="go" href="${waLink(l,msg)}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Send ➤</a></div></div></div>`;
+ document.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{S.wa.t=b.dataset.tp;vWa()});
+ $('#cx').onclick=()=>{S.wa=null;$('#mod').innerHTML=''};
+ $('#bg').onclick=e=>{if(e.target.id==='bg'){S.wa=null;$('#mod').innerHTML=''}};
+ $('#go').onclick=()=>setTimeout(()=>{S.wa=null;$('#mod').innerHTML=''},300);
+}
+function quote(l,c){const r=getRow(l.model,l.fuel,l.variant,c,l.trans);if(!r)return null;const A=[],add=(k,v)=>{if(v>0)A.push(k+' – '+inr(v))},sfx=[r.Fuel,r.Trans].filter(Boolean).join(', ');
+A.push('*NEXA Quotation* 🚗','Dear '+l.name+',','','*'+r.Model+' '+r.Variant+(sfx?' ('+sfx+')':'')+'* · '+c,'');
+add('Ex-Showroom',r.Ex);add('TCS',r.TCS);add('Insurance',r.Ins);add('RTO',r.RTO);add('F.T (FASTag)',r.FT);add('N.P (Number Plate)',r.NP);add('HPA',r.HPA);add('ACC (Accessories)',r.MGA);
+A.push('─────────────');
+if(r.Cons>0)A.push('*Total – '+inr(r.OnRoad)+'*','Less: Consumer Offer – '+inr(r.Cons));
+A.push('*On Road – '+inr(r.OnRoad-(r.Cons||0))+'*','','Prices are subject to change. Visit the NEXA showroom for a test drive.','– Dharmesh Parmar, NEXA','Kataria Automobiles Pvt Ltd','📞 +91 7572900000 | www.nexaexperience.com');return A.join('\n')}
+function vPrice(){
+ const ms=models();if(!ms.includes(S.pm))S.pm=ms[0];
+ const fs=fuels(S.pm);if(!fs.includes(S.pf))S.pf=fs[0];
+ const vs=variants(S.pm,S.pf);if(!vs.includes(S.pv))S.pv=vs[0];
+ const ts=transOf(S.pm,S.pf,S.pv);if(!ts.includes(S.pt))S.pt=ts[0];
+ const rows=S.prices.filter(p=>p.Model===S.pm);
+ const sel=getRow(S.pm,S.pf,S.pv,S.pc,S.pt);
+ const op=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
+ const FI={Petrol:'⛽',CNG:'🟢',Hybrid:'🔋',Electric:'⚡'};
+ const L=(a,b)=>`<div class='l'><span>${a}</span><b>${b}</b></div>`;
+ $('#m').innerHTML=`<div class='chips'>${ms.map(x=>`<button class='chip ${x===S.pm?'on':''}' data-m='${esc(x)}'>${esc(x)}</button>`).join('')}</div>
+ <div class='card'><div class='row'><div><label>Fuel</label><select id='pfs'>${op(fs,S.pf)}</select></div><div><label>Gearbox</label><select id='pts'>${op(ts,S.pt)}</select></div></div><div class='row'><div><label>Variant</label><select id='pvs'>${op(vs,S.pv)}</select></div><div><label>Color</label><select id='pcs'>${op(['Monotone','Dualtone'],S.pc)}</select></div></div>
+ ${sel?`<div class='bd'>${L('Ex-Showroom',inr(sel.Ex))}${sel.TCS>0?L('TCS',inr(sel.TCS)):''}${L('Insurance',inr(sel.Ins))}${L('RTO',inr(sel.RTO))}${sel.FT>0?L('F.T (FASTag)',inr(sel.FT)):''}${sel.NP>0?L('N.P (Number Plate)',inr(sel.NP)):''}${sel.HPA>0?L('HPA',inr(sel.HPA)):''}${sel.MGA>0?L('ACC (Accessories)',inr(sel.MGA)):''}<div class='l t'><span>Total</span><span>${inr(sel.OnRoad)}</span></div>${sel.Cons>0?L('🎁 Consumer','-'+inr(sel.Cons))+`<div class='l t'><span>On Road</span><span>${inr(sel.OnRoad-sel.Cons)}</span></div>`:''}</div><label style='display:block;margin-top:8px'>🎁 Consumer (₹) for this variant</label><input id='cn' type='number' inputmode='numeric' value='${sel.Cons||''}' placeholder='0'>`:''}
+ <div class='mu'>💡 To send a quotation: Leads → 💬 WhatsApp → Quotation.</div></div>
+ <div class='card sc'><table><tr><th>Variant</th><th>Fuel</th><th>Gear</th><th>Color</th><th>On Road</th></tr>${rows.map(p=>`<tr><td>${esc(p.Variant)}</td><td>${FI[p.Fuel]||''} ${esc(p.Fuel||'Petrol')}</td><td>${esc(p.Trans||'Manual')}</td><td>${p.Color==='Dualtone'?'Dual':'Mono'}</td><td><b>${inr(p.OnRoad-(p.Cons||0))}</b></td></tr>`).join('')}</table></div>
+ <div class='card'><h3>📤 Excel / CSV Price List</h3><div class='mu' style='margin-bottom:8px'>Upload .xlsx, .xls or .csv. Columns: Model, Fuel, Transmission (Manual/AGS/AT), Variant, Color, ExShowroom, TCS, Insurance, RTO, FT, NP, HPA, ACC, Consumer, Total (Total optional). Keep TCS 0 where not applicable.</div><input type='file' id='f' accept='.csv,.xlsx,.xls,text/csv'><div class='acts'><button class='btn s' id='dl'>⬇ Sample CSV</button><button class='btn o s' id='rs'>↺ Reset</button></div></div>`;
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.pm=b.dataset.m;S.pf='';S.pv='';S.pt='';render()});
+ $('#pfs').onchange=e=>{S.pf=e.target.value;S.pv='';render()};$('#pvs').onchange=e=>{S.pv=e.target.value;render()};$('#pts').onchange=e=>{S.pt=e.target.value;render()};$('#pcs').onchange=e=>{S.pc=e.target.value;render()};
+ if($('#cn'))$('#cn').onchange=e=>{const v=Number(e.target.value)||0;S.prices.forEach(p=>{if(p.Model===sel.Model&&(p.Fuel||'Petrol')===(sel.Fuel||'Petrol')&&p.Variant===sel.Variant&&(p.Trans||'Manual')===(sel.Trans||'Manual'))p.Cons=v});save();toast('Consumer saved ✅');render()};
+ $('#f').onchange=e=>{const f=e.target.files[0];if(!f)return;const done=t=>{window._mm=0;const n=(Array.isArray(t)?t:[t]).flatMap(x=>typeof x==='string'?parseCSV(x):parseCSV(x.c,x.n));if(n.length){S.prices=n;save();S.pv='';S.pf='';S.pt='';toast(n.length+' rows loaded ✅'+(window._mm?' · '+window._mm+' total mismatch':''))}else toast('No rows found – need Model, Variant & Ex-Showroom columns');render()};const r=new FileReader();if(/\.xlsx?$/i.test(f.name)){if(typeof XLSX==='undefined')return toast('Excel reader not loaded – use CSV');r.onload=()=>{try{const wb=XLSX.read(r.result,{type:'array'});done(wb.SheetNames.map(s=>({n:/^sheet\d*$/i.test(s)?'':s,c:XLSX.utils.sheet_to_csv(wb.Sheets[s])})))}catch(x){toast('Could not read Excel file')}};r.readAsArrayBuffer(f)}else{r.onload=()=>done(r.result);r.readAsText(f)}};
+ $('#rs').onclick=()=>{S.prices=defaults();save();S.pv='';S.pf='';S.pt='';toast('Defaults restored');render()};
+ $('#dl').onclick=()=>{const h='Model,Fuel,Transmission,Variant,Color,ExShowroom,TCS,Insurance,RTO,FT,NP,HPA,ACC,Consumer,Total\n'+defaults().map(p=>[p.Model,p.Fuel,p.Trans,p.Variant,p.Color,p.Ex,p.TCS,p.Ins,p.RTO,p.FT,p.NP,p.HPA,p.MGA,p.Cons,p.OnRoad].join(',')).join('\n');(typeof claude!=='undefined'?claude.use('downloads'):Promise.resolve(null)).then(d=>d?d.save({filename:'nexa-price-list.csv',data:h}).catch(()=>{}):toast('Download not available here'))};
+}
+function vWa(){
+ const l0=S.leads.find(x=>x.id===S.wa.id);if(!l0){S.wa=null;return}
+ const sfx=[l0.fuel,l0.trans].filter(Boolean).join(', ');
+ const l={...l0,variant:l0.variant+(sfx?' ('+sfx+')':'')};
+ const q=S.wa.t==='Quotation',c=S.wa.c||'Monotone';
+ const msg=q?(quote(l0,c)||'Price not found for this variant in the price list.'):TPL[S.wa.t](l);
+ const close=()=>{S.wa=null;$('#mod').innerHTML=''};
+ $('#mod').innerHTML=`<div class='modal' id='bg'><div><h3>💬 WhatsApp · ${esc(l.name)}</h3><div class='chips'>${[...Object.keys(TPL),'Quotation'].map(k=>`<button class='chip ${k===S.wa.t?'on':''}' data-tp='${k}'>${k==='Quotation'?'💰 ':''}${k}</button>`).join('')}</div>${q?`<div class='chips'>${['Monotone','Dualtone'].map(k=>`<button class='chip ${k===c?'on':''}' data-c='${k}'>${k}</button>`).join('')}</div>`:''}<div class='pv'>${esc(msg)}</div><div class='mu' style='margin-bottom:8px'>${q?'This quotation includes prices.':'No prices or quotes are included in this message.'}</div><div class='row'><button class='btn o' id='cx'>Cancel</button><a class='btn g' id='go' href='${waLink(l0,msg)}' target='_blank' rel='noopener' style='text-align:center;text-decoration:none'>Send ➤</a></div></div></div>`;
+ document.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{S.wa.t=b.dataset.tp;vWa()});
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.wa.c=b.dataset.c;vWa()});
+ $('#cx').onclick=close;$('#bg').onclick=e=>{if(e.target.id==='bg')close()};$('#go').onclick=()=>setTimeout(close,300);
+}
+function parseCSV(t,defM){
+ const sp=l=>{const o=[];let c='',q=false;for(const ch of l){if(ch=='"')q=!q;else if(ch==','&&!q){o.push(c);c=''}else c+=ch}o.push(c);return o.map(x=>x.trim())};
+ const L=t.replace(/\r/g,'').split('\n').filter(x=>x.replace(/,/g,'').trim()).map(sp);
+ const nz=s=>String(s).toLowerCase().replace(/[^a-z]/g,'');
+ const hi=L.findIndex(r=>{const k=r.map(nz);return k.some(x=>/^(exshowroom|exshowroomprice|exshowroomrate|ex)$/.test(x))&&k.some(x=>/^(variant|model|carname|car)$/.test(x))});
+ if(hi<0)return[];
+ const h=L[hi].map(nz),g=(r,...k)=>{for(const x of k){const i=h.indexOf(x);if(i>=0)return r[i]||''}return ''},num=v=>Number(String(v).replace(/[^\d.]/g,''))||0;
+ let pm=defM||'',pv='',pf='',pt='';const out=[];
+ L.slice(hi+1).forEach(r=>{const ex=num(g(r,'exshowroom','exshowroomprice','exshowroomrate','ex'));if(!ex)return;
+  pm=g(r,'model','carname','car')||pm;pv=g(r,'variant')||pv;pf=g(r,'fuel','fueltype')||pf;pt=g(r,'transmission','trans','gearbox','gear')||pt;
+  if(!pm||!pv)return;
+  const fuel=/cng/i.test(pf)?'CNG':/hybrid/i.test(pf)?'Hybrid':/electric|^ev$/i.test(pf)?'Electric':'Petrol',trans=/ags|amt/i.test(pt)?'AGS':/auto|^at$|cvt|torque/i.test(pt)?'AT':'Manual';
+  const tcs=num(g(r,'tcs')),ins=num(g(r,'insurance','ins')),rto=num(g(r,'rto')),ft=num(g(r,'ft','fastag')),np=num(g(r,'np','numberplate','hsrp')),hpa=num(g(r,'hpa')),mga=num(g(r,'acc','mga','accessories','accessory'));
+  const sum=ex+tcs+ins+rto+ft+np+hpa+mga,tot=num(g(r,'total'));if(tot&&tot!==sum)window._mm=(window._mm||0)+1;
+  out.push({Model:pm,Fuel:fuel,Trans:trans,Variant:pv,Color:/dual/i.test(g(r,'color','colour','colortype'))?'Dualtone':'Monotone',Ex:ex,TCS:tcs,Ins:ins,RTO:rto,FT:ft,NP:np,HPA:hpa,MGA:mga,Cons:num(g(r,'consumer','consumeroffer','consumerdiscount')),OnRoad:sum})});
+ return out}
+render();notifyDue();
+</script>
+</body>
+</html>
